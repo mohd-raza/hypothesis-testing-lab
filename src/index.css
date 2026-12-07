@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f4ebe0;
+  --paper-2: #f7efe4;
+  --sheet: #f9f2e8;
+  --card: #f8f0e6;
+  --card-2: #f2e8da;
+  --line: #ddd3c5;
+  --line-soft: #e6ddd0;
+  --line-strong: #c6bbac;
+  --edge: #46413b;
+  --ink: #1d1b18;
+  --ink-2: #34302b;
+  --muted: #6f6961;
+  --muted-2: #8b847a;
+
+  /* Editorial semantic palette (inspired by designed-to-scale) */
+  --green: #cfe3b2;
+  --green-2: #b2d491;
+  --green-3: #529c57;
+  --green-deep: #24521c;
+  --green-tile: #e8efd9;
+  --green-tile-line: #c9d6b3;
+
+  --violet: #e7ddf5;
+  --violet-2: #c9b5ea;
+  --violet-3: #7c63d0;
+  --violet-deep: #4e3694;
+  --violet-tile: #ebe3f1;
+
+  --orange: #fcdcbd;
+  --orange-2: #f4be88;
+  --orange-deep: #8c4d0f;
+
+  --rust: #d0683a;
+  --rust-2: #e37e52;
+  --rust-soft: #f7dfd3;
+  --rust-deep: #8f2a22;
+
+  --teal: #2a9d8f;
+  --teal-soft: #d9efec;
+  --teal-deep: #18645b;
+
+  --blue: #2f86ce;
+  --blue-soft: #dcecf9;
+
+  --drop: #1d1b18;
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --pop-shadow-sm: 1px 2px 0 var(--drop);
+  --grid-dot: rgba(70, 65, 59, 0.11);
+  --grid-line: rgba(70, 65, 59, 0.06);
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #211e1a;
+  --paper-2: #25211c;
+  --sheet: #28241f;
+  --card: #26231e;
+  --card-2: #2f2a24;
+  --line: #3a342c;
+  --line-soft: #302b24;
+  --line-strong: #534a3f;
+  --edge: #c6bfb7;
+  --ink: #efe6d6;
+  --ink-2: #ddd3c2;
+  --muted: #a3998b;
+  --muted-2: #8d7f6c;
+
+  --green: #3d5228;
+  --green-2: #4f6c33;
+  --green-3: #7fc278;
+  --green-deep: #c5e8b7;
+  --green-tile: #36432a;
+  --green-tile-line: #495a38;
+
+  --violet: #44315c;
+  --violet-2: #5d457d;
+  --violet-3: #a893f2;
+  --violet-deep: #ded3ff;
+  --violet-tile: #3a2c4c;
+
+  --orange: #5c4329;
+  --orange-2: #7b5835;
+  --orange-deep: #f5cda0;
+
+  --rust: #e07648;
+  --rust-2: #ea8c62;
+  --rust-soft: #4d291f;
+  --rust-deep: #f7b6a4;
+
+  --teal: #49b8aa;
+  --teal-soft: #1f3c39;
+  --teal-deep: #a9ebe3;
+
+  --blue: #60a9e6;
+  --blue-soft: #1f3447;
+
+  --drop: #050403;
+  --pop-shadow: 1.5px 2.5px 0 var(--drop);
+  --pop-shadow-sm: 1px 2px 0 var(--drop);
+  --grid-dot: rgba(239, 230, 214, 0.08);
+  --grid-line: rgba(239, 230, 214, 0.05);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-prose {
+  font-family: var(--font-sans);
+}
+
+.font-mono-ui {
+  font-family: var(--font-mono);
+}
+
+/* Tactile pop-shadow pills & buttons matching designed-to-scale */
+.pop-btn {
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--pop-shadow);
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 140ms ease;
+}
+.pop-btn:hover:not(:disabled) {
+  transform: translate(-0.5px, -0.5px);
+  box-shadow: 2px 3.5px 0 var(--drop);
+}
+.pop-btn:active:not(:disabled) {
+  transform: translate(1px, 1.5px);
+  box-shadow: 0.5px 1px 0 var(--drop);
+}
+.pop-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pop-chip {
+  border: 1.5px solid var(--ink);
+  box-shadow: var(--pop-shadow-sm);
+}
+
+/* Subtle engineering graph-paper stage background */
+.graph-paper-bg {
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom range slider matching warm paper aesthetic */
+input[type="range"].paper-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  border: 1px solid var(--line-strong);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].paper-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 1.5px solid var(--ink);
+  box-shadow: 1px 1.5px 0 var(--drop);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+input[type="range"].paper-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].paper-slider::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 1.5px solid var(--ink);
+  box-shadow: 1px 1.5px 0 var(--drop);
+  cursor: pointer;
+}
+
+/* KaTeX styling integration */
+.katex {
+  font-size: 1.02em;
+  color: var(--ink);
+}
+.katex-display {
+  margin: 0.35em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
