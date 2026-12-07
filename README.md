@@ -1,5 +1,7 @@
 # ESE 5420 Week 6 — Interactive Hypothesis Testing Bar-Graph Lab
 
+**Live Demo (GitHub Pages):** https://mohd-raza.github.io/hypothesis-testing-lab/
+
 An interactive visual learning application built from **Penn Engineering ESE 5420 (Week 6: Hypothesis Testing, Prof. Hamed Hassani)**, inspired by the tactile, step-by-step animated learning interface of [designed-to-scale.vercel.app](https://designed-to-scale.vercel.app/).
 
 ## What’s Included
